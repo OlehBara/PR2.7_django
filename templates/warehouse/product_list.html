@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{% url 'product-create' %}" class="btn btn-success mb-3">+ Додати товар</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Назва</th>
+            <th>Категорія</th>
+            <th>Кількість</th>
+            <th>Ціна</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td><a href="{% url 'product-detail' product.pk %}">{{ product.name }}</a></td>
+            <td>{{ product.category }}</td>
+            <td>{{ product.quantity }}</td>
+            <td>{{ product.price }} ₴</td>
+            <td>
+                <a href="{% url 'product-update' product.pk %}" class="btn btn-sm btn-primary">Редагувати</a>
+                <a href="{% url 'product-delete' product.pk %}" class="btn btn-sm btn-danger">Видалити</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Товарів ще немає</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ object.name }}</h2>
+<p><strong>Категорія:</strong> {{ object.category }}</p>
+<p><strong>Кількість:</strong> {{ object.quantity }}</p>
+<p><strong>Ціна:</strong> {{ object.price }} ₴</p>
+<hr>
+<a href="{% url 'product-update' object.pk %}" class="btn btn-primary">Редагувати</a>
+<a href="{% url 'product-delete' object.pk %}" class="btn btn-danger">Видалити</a>
+<a href="{% url 'product-list' %}" class="btn btn-secondary">← Назад</a>
+{% endblock %}

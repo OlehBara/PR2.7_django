@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="my-4">
+    <h2>{% if form.instance.pk %}Редагувати товар{% else %}Додати новий товар{% endif %}</h2>
+    
+    <form method="post" class="mt-4">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Зберегти</button>
+        <a href="{% url 'product-list' %}" class="btn btn-secondary ms-2">Скасувати</a>
+    </form>
+</div>
+{% endblock %}
